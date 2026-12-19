@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>VISIONTEK NES | Management Portal</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">V</div><div><strong>VISIONTEK</strong><span>NEW ENERGY SOLUTIONS</span></div></div>
+    <div class="top-actions"><span id="session-label" class="muted">Not signed in</span><button id="signout-btn" class="button button-quiet" hidden>Sign out</button></div>
+  </header>
+  <main class="shell">
+    <section id="login-panel" class="login-card">
+      <div class="eyebrow">INTERNAL BUSINESS PORTAL</div>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in with your company portal account to view inventory.</p>
+      <form id="login-form">
+        <label for="email">Work email</label><input id="email" type="email" autocomplete="username" required placeholder="name@company.com">
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+        <button class="button button-primary" type="submit">Sign in</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="page-heading"><div><div class="eyebrow">OVERVIEW</div><h1>Inventory dashboard</h1><p class="muted">Opening stock position across VISIONTEK NES warehouses.</p></div><button id="refresh-btn" class="button button-secondary">Refresh data</button></div>
+      <div id="error-message" class="message error" role="status"></div>
+      <div class="kpi-grid">
+        <article class="kpi"><span>On-hand stock</span><strong id="kpi-onhand">—</strong><small>Physical stock</small></article>
+        <article class="kpi"><span>Reserved stock</span><strong id="kpi-reserved">—</strong><small>Reserved for orders</small></article>
+        <article class="kpi"><span>Available stock</span><strong id="kpi-available">—</strong><small>On-hand less reserved</small></article>
+        <article class="kpi"><span>Warehouse locations</span><strong id="kpi-locations">—</strong><small>Locations with balances</small></article>
+      </div>
+      <section class="panel"><div class="panel-heading"><div><h2>Warehouse stock summary</h2><p class="muted">Totals are calculated from the inventory_balances view.</p></div><span id="last-updated" class="muted small"></span></div>
+        <div class="table-wrap"><table><thead><tr><th>Warehouse</th><th>On hand</th><th>Reserved</th><th>Available</th></tr></thead><tbody id="warehouse-rows"><tr><td colspan="4">Loading inventory…</td></tr></tbody></table></div>
+      </section>
+      <section class="panel"><div class="panel-heading"><div><h2>Product stock details</h2><p class="muted">Search by SKU, model or warehouse.</p></div><input id="search-box" class="search" type="search" placeholder="Search inventory…"></div>
+        <div class="table-wrap"><table><thead><tr><th>Warehouse</th><th>Category</th><th>SKU / Model</th><th>On hand</th><th>Reserved</th><th>Available</th></tr></thead><tbody id="product-rows"><tr><td colspan="6">Loading inventory…</td></tr></tbody></table></div>
+      </section>
+      <p class="footnote">Phase 1 is a read-only inventory dashboard. Stock changes, orders, approvals and purchase workflows will be added after access rules and transaction RPCs are validated.</p>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
